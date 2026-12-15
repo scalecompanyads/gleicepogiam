@@ -13,7 +13,7 @@
   <meta property="og:description"
     content="Orientação jurídica especializada para formalizar o divórcio simples de forma amigável, discreta e sem burocracia.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="gleice.jpg">
+  <meta property="og:image" content="gleice-hero.jpg">
   <style>
     :root {
       --ink: #12213c;
@@ -324,7 +324,7 @@
     .trust-track {
       display: flex;
       width: max-content;
-      animation: trust-marquee 13s linear infinite;
+      animation: trust-marquee 20s linear infinite;
     }
 
     .trust-item {
@@ -1151,15 +1151,16 @@
     .brand-text strong {
       color: var(--white);
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.45rem;
+      font-size: 1.75rem;
       font-weight: 600;
       letter-spacing: .01em;
+      line-height: 1;
     }
 
     .brand-text span {
-      margin-top: 4px;
+      margin-top: 6px;
       color: var(--gold-light);
-      font-size: .66rem;
+      font-size: .72rem;
       font-weight: 800;
       letter-spacing: .18em;
       text-transform: uppercase;
@@ -1170,7 +1171,7 @@
       position: absolute;
       z-index: 0;
       inset: 0;
-      background: url("gleice.jpg") center 15% / cover no-repeat;
+      background: url("gleice-hero.jpg") center 15% / cover no-repeat;
       opacity: .32;
       pointer-events: none;
     }
@@ -1192,11 +1193,60 @@
       -webkit-backdrop-filter: blur(14px) saturate(140%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 24px rgba(0, 0, 0, .18);
       color: var(--gold-light);
-      font-size: .76rem;
+      font-size: .74rem;
+      line-height: 1.35;
+      text-align: left;
+      gap: 8px;
+    }
+
+    .hero-copy .eyebrow svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
     }
 
     .hero-copy .eyebrow::before {
       display: none;
+    }
+
+    /* Mobile: etiqueta visível e cabeçalho sempre à mostra */
+    @media (max-width: 899px) {
+      .hero-copy .eyebrow {
+        display: inline-flex;
+        max-width: 100%;
+        font-size: .68rem;
+        letter-spacing: .1em;
+      }
+
+      .site-header {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+      }
+    }
+
+    /* Pílula da OAB no cabeçalho */
+    .oab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid rgba(228, 195, 129, .38);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .07);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--gold-light);
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    .oab-pill svg {
+      width: 16px;
+      height: 16px;
     }
 
     /* Botão da hero maior */
@@ -1631,7 +1681,18 @@
 
     @media (min-width: 900px) {
       .brand-text strong {
-        font-size: 1.75rem;
+        font-size: 2.4rem;
+      }
+
+      .brand-text span {
+        font-size: .8rem;
+        letter-spacing: .24em;
+      }
+
+      .oab-pill {
+        min-height: 44px;
+        padding: 0 20px;
+        font-size: .82rem;
       }
 
       .hero-bg {
@@ -1684,6 +1745,10 @@
             <span>Advogada</span>
           </span>
         </a>
+        <span class="oab-pill">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#i-shield" /></svg>
+          OAB/ES 36.758
+        </span>
       </div>
     </header>
 
@@ -1693,7 +1758,10 @@
 
         <div class="container hero-inner">
           <div class="hero-copy">
-            <span class="eyebrow">Divórcio simples</span>
+            <span class="eyebrow">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
+              Advogada com atuação em todo o território&nbsp;nacional
+            </span>
             <h1 id="hero-title">Divórcio simples, amigável e sem burocracia, com orientação jurídica do início ao fim.</h1>
             <p><strong>Buscando informações sobre como realizar um divórcio simples de maneira prática e
               segura?</strong> Conte sua situação e receba uma <strong>análise inicial do seu caso</strong> direto no
@@ -1754,7 +1822,7 @@
               <div class="pain-card-body"><h3>Bens e direitos travados</h3><p>Fica mais difícil regularizar bens e direitos enquanto o divórcio não é formalizado.</p></div>
             </li>
             <li class="pain-card">
-              <img class="pain-card-img" src="img/card-vinculos.jpg" alt="Casal retirando as alianças" width="800" height="1200" loading="lazy">
+              <img class="pain-card-img" src="img/card-vinculos.jpg" alt="Mãos de um casal com aliança" width="800" height="1200" loading="lazy">
               <div class="pain-card-body"><h3>Novos vínculos impedidos</h3><p>A ausência do divórcio pode impedir que você assuma novos vínculos civis.</p></div>
             </li>
             <li class="pain-card">
@@ -1825,11 +1893,10 @@
       <section class="about" aria-labelledby="about-title">
         <div class="container about-layout">
           <figure class="about-photo">
-            <img src="gleice.jpg" alt="Dra. Gleice Pogian Luz, advogada" width="960" height="1280" loading="lazy">
+            <img src="gleice-sobre.jpg" alt="Dra. Gleice Pogian Luz, advogada" width="960" height="1280" loading="lazy">
             <figcaption class="about-badge">
               <strong>Dra. Gleice Pogian Luz</strong>
-              <span>Advogada &bull; Direito de Família</span>
-              <!-- PENDÊNCIA: incluir número da OAB aqui -->
+              <span>Advogada &bull; OAB/ES 36.758</span>
             </figcaption>
           </figure>
 
@@ -1933,7 +2000,7 @@
 
     <footer class="footer">
       <div class="container footer-inner">
-        <span>Gleice Pogian Luz Advogada &bull; OAB [pendente]</span>
+        <span>Gleice Pogian Luz Advogada &bull; OAB/ES 36.758</span>
         <span>Atendimento em Direito de Família com discrição e respeito.</span>
       </div>
     </footer>
