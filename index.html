@@ -2,8 +2,16 @@
 <html lang="pt-BR">
 
 <head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NH932NJ2');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1626'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23E4C381'%3EGP%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="gleice-hero.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0B1626">
   <title>Gleice Pogian Luz Advogada | Divórcio Simples</title>
@@ -1171,7 +1179,7 @@
       position: absolute;
       z-index: 0;
       inset: 0;
-      background: url("gleice-hero.jpg") center 15% / cover no-repeat;
+      background: url("gleice-hero.jpg") 22% top / cover no-repeat;
       opacity: .32;
       pointer-events: none;
     }
@@ -1274,7 +1282,7 @@
       height: 100%;
       max-width: none;
       object-fit: cover;
-      object-position: center 18%;
+      object-position: center 20%;
       opacity: 1;
     }
 
@@ -1322,7 +1330,7 @@
       width: 100%;
       height: 300px;
       object-fit: cover;
-      object-position: center 18%;
+      object-position: center 20%;
       border-radius: 4px;
       filter: saturate(.9) contrast(1.03);
       box-shadow: 0 40px 80px rgba(0, 0, 0, .45);
@@ -1697,16 +1705,16 @@
 
       .hero-bg {
         left: auto;
-        width: 52%;
-        background-position: center 20%;
-        opacity: .9;
-        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
-        mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+        width: 60%;
+        background-position: left top;
+        opacity: .95;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
       }
 
       .hero-bg::after {
         background:
-          linear-gradient(90deg, rgba(11, 22, 38, .6) 0%, rgba(11, 22, 38, .15) 60%, rgba(11, 22, 38, .35) 100%),
+          linear-gradient(90deg, rgba(11, 22, 38, .55) 0%, rgba(11, 22, 38, .05) 45%, rgba(11, 22, 38, .3) 100%),
           linear-gradient(180deg, rgba(11, 22, 38, .25) 0%, transparent 40%, rgba(11, 22, 38, .7) 100%);
       }
 
@@ -1736,6 +1744,10 @@
 </head>
 
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NH932NJ2"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <div class="page">
     <header class="site-header" aria-label="Cabeçalho">
       <div class="container nav">
@@ -1893,7 +1905,7 @@
       <section class="about" aria-labelledby="about-title">
         <div class="container about-layout">
           <figure class="about-photo">
-            <img src="gleice-sobre.jpg" alt="Dra. Gleice Pogian Luz, advogada" width="960" height="1280" loading="lazy">
+            <img src="gleice-sobre.jpg" alt="Dra. Gleice Pogian Luz, advogada" width="896" height="1152" loading="lazy">
             <figcaption class="about-badge">
               <strong>Dra. Gleice Pogian Luz</strong>
               <span>Advogada &bull; OAB/ES 36.758</span>
@@ -2043,7 +2055,20 @@
     // Link único do WhatsApp (briefing). Mensagem pré-preenchida sugerida: ajuste se o cliente quiser outra.
     const WA_URL = 'https://wa.me/5527996331852?text=' +
       encodeURIComponent('Olá, gostaria de orientação jurídica sobre divórcio simples.');
-    document.querySelectorAll('.wa-link').forEach(a => { a.href = WA_URL; });
+    // Evento de conversão para o GTM: clique_whatsapp com a posição do botão
+    const ctaPosicao = (a) => {
+      if (a.closest('.mobile-sticky')) return 'flutuante';
+      const sec = a.closest('section');
+      if (!sec) return 'outro';
+      return ({ hero: 'hero', pain: 'realidade', method: 'como-funciona', about: 'sobre', 'final-cta': 'final' })[sec.classList[0]] || sec.classList[0];
+    };
+    window.dataLayer = window.dataLayer || [];
+    document.querySelectorAll('.wa-link').forEach(a => {
+      a.href = WA_URL;
+      a.addEventListener('click', () => {
+        window.dataLayer.push({ event: 'clique_whatsapp', cta_posicao: ctaPosicao(a) });
+      });
+    });
 
     const siteHeader = document.querySelector('.site-header');
     const toggleHeader = () => {
